@@ -1,0 +1,181 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap');
+
+/* Reseteo universal y box-sizing */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: sans-serif;
+    margin: 0;
+    /* El fondo ahora es manejado por el canvas */
+    background-color: transparent;
+    display: flex; /* Usar flexbox para el layout */
+    flex-direction: column; /* Organizar elementos en columna */
+    min-height: 100vh; /* Asegurar que el body ocupe toda la altura de la ventana */
+    text-align: center;
+    padding: 0; /* Quitar padding del body, se manejará en el main-content */
+}
+
+#main-content {
+    flex-grow: 1; /* Hace que el contenido principal ocupe el espacio restante */
+    padding: 5rem 20px; /* Padding que antes tenía el body */
+}
+
+#stars-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Detrás de todo */
+}
+
+.container {
+    width: 90%; /* Ocupa el 90% del espacio disponible */
+    max-width: 600px; /* Pero no más de 600px */
+    padding: 2rem;
+    /* Fondo semi-transparente para ver las estrellas detrás */
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    margin: 0 auto; /* Centrar horizontalmente */
+}
+
+h1 {
+    color: #FFB6C1; /* Un rosa romántico */
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    font-weight: 700;
+    text-transform: uppercase; /* Todo en mayúsculas */
+    text-shadow: 0 0 5px #FFB6C1, 0 0 10px #FFB6C1; /* Efecto de brillo */
+}
+
+p {
+    color: #eee;
+    font-size: 1.2rem;
+}
+
+/* Para pantallas más pequeñas */
+@media (max-width: 768px) {
+    p {
+        font-size: 1rem;
+    }
+}
+
+#clock {
+    position: absolute; /* Cambiado a absolute para que se desplace con el scroll */
+    top: 20px;
+    right: 20px; /* Movido a la derecha */
+    left: auto; /* Asegurarse de anular la posición izquierda */
+    color: white;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.8rem; /* Tamaño de fuente reducido */
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+    text-align: right; /* Alineado a la derecha */
+}
+
+.lyrics {
+    margin-top: 2rem;
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    font-weight: 400;
+}
+
+.lyrics p {
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+    font-size: 1.5rem; /* Tamaño reducido para mejor lectura */
+}
+
+#player-container {
+    position: absolute; /* Cambiado a absolute para que se desplace con el scroll */
+    top: 20px;
+    left: 20px;
+    cursor: pointer;
+    z-index: 10; /* Asegurarse de que esté sobre el canvas */
+}
+
+#play-button {
+    width: 50px;
+    height: 50px;
+    background-color: rgba(255, 255, 0, 0.3); /* Amarillo con opacidad */
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 0, 0.6); /* Borde amarillo más sólido */
+    transition: background-color 0.3s;
+    position: relative;
+}
+
+#play-button:hover {
+    background-color: rgba(255, 255, 0, 0.5); /* Amarillo más intenso al pasar el mouse */
+}
+
+/* Play icon (triangle) */
+#play-button.play::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 55%;
+    transform: translate(-50%, -50%);
+    width: 0;
+    height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-left: 18px solid white;
+}
+
+/* Pause icon (two bars) */
+#play-button.pause::before,
+#play-button.pause::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 20px;
+    background-color: white;
+}
+
+#play-button.pause::before {
+    transform: translate(-150%, -50%);
+}
+
+#play-button.pause::after {
+    transform: translate(50%, -50%);
+}
+
+#dedication {
+    margin-top: 3rem;
+    padding: 1.5rem;
+    background-color: rgba(255, 0, 0, 0.2); /* Rojito opaco */
+    border-radius: 10px;
+    color: white;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.6rem;
+    line-height: 1.8;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+    max-width: 700px; /* Para que no sea demasiado ancho */
+    margin-left: auto;
+    margin-right: auto;
+    border: 1px solid rgba(255, 0, 0, 0.5); /* Borde rojito */
+}
+
+#footer {
+    margin-top: auto; /* Empuja el footer hacia abajo */
+    padding: 1.5rem;
+    background-color: rgba(255, 255, 255, 0.2); /* Blanco opaco */
+    border: 1px solid rgba(255, 255, 255, 0.5); /* Borde blanco */
+    border-radius: 10px;
+    color: black; /* Letras negras */
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.4rem;
+    line-height: 1.6;
+    text-align: center;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    text-shadow: none; /* Quitar sombra de texto si la hay */
+}
